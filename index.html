@@ -1,0 +1,379 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>6th Int A Mock Test 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one calm exam-paper column. Four parts, answers revealed only after Finish. */
+:root {
+  --bg: #f4f6f9;
+  --paper: #ffffff;
+  --ink: #1b2430;
+  --muted: #5b6676;
+  --line: #d9dfe8;
+  --accent: #1f4e8c;
+  --accent-ink: #ffffff;
+  --soft: #e8eff8;
+  --ok: #1b7a46;
+  --ok-bg: #e3f4ea;
+  --bad: #b3261e;
+  --bad-bg: #fbe7e5;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4a00;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --paper: #1a212b; --ink: #e8edf4; --muted: #9aa6b6; --line: #2f3a49;
+    --accent: #7db0ee; --accent-ink: #0c1420; --soft: #223045;
+    --ok: #6fd39a; --ok-bg: #173325; --bad: #ff8d84; --bad-bg: #3b1f1d;
+    --warn-bg: #3a2f12; --warn-ink: #f2d58a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --paper: #1a212b; --ink: #e8edf4; --muted: #9aa6b6; --line: #2f3a49;
+  --accent: #7db0ee; --accent-ink: #0c1420; --soft: #223045;
+  --ok: #6fd39a; --ok-bg: #173325; --bad: #ff8d84; --bad-bg: #3b1f1d;
+  --warn-bg: #3a2f12; --warn-ink: #f2d58a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 1.7rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+.rules { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink); }
+.rules li { padding-left: 18px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+label.name { display: grid; gap: 6px; font-weight: 600; margin-top: 16px; max-width: 360px; }
+input[type="text"] {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line);
+  border-radius: 6px; padding: 6px 10px; min-width: 0;
+}
+input[type="text"]:focus-visible, .opt input:focus-visible + span, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pts { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.instr { color: var(--muted); margin: 6px 0 14px; }
+.passage { font-family: var(--serif); font-size: 1.1rem; line-height: 1.85; margin: 0 0 16px; }
+.passage .gap { font-family: var(--sans); font-size: 0.85rem; color: var(--accent); }
+.passage input[type="text"] { width: 8.5em; font-size: 1rem; padding: 2px 8px; margin: 0 2px; vertical-align: baseline; }
+.passage .kw { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+.q-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.q { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.q .n { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.opt { display: flex; cursor: pointer; min-width: 0; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span { flex: 1; border: 1.5px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--bg); overflow-wrap: anywhere; }
+.opt b { font-weight: 700; color: var(--muted); margin-right: 6px; }
+.opt input:checked + span { border-color: var(--accent); background: var(--soft); }
+.t4 { display: grid; gap: 14px; }
+.item { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.item p { margin: 0; }
+.keyword { display: inline-block; margin: 8px 0; border: 2px solid var(--ink); border-radius: 4px; padding: 1px 14px; font-weight: 700; letter-spacing: 0.08em; }
+.item .second { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.item .second input { flex: 1 1 200px; min-width: 0; }
+.fb { margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 0.95rem; }
+.fb[hidden] { display: none; }
+.fb.ok { background: var(--ok-bg); color: var(--ok); }
+.fb.bad { background: var(--bad-bg); color: var(--bad); }
+.fb .why { color: var(--ink); display: block; margin-top: 2px; }
+.reviewed input[type="text"] { opacity: 1; }
+.is-ok { border-color: var(--ok) !important; }
+.is-bad { border-color: var(--bad) !important; }
+.opt.right span { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong span { border-color: var(--bad); background: var(--bad-bg); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button {
+  font: inherit; font-weight: 600; border-radius: 8px; border: 1.5px solid var(--accent);
+  padding: 10px 20px; cursor: pointer; background: var(--accent); color: var(--accent-ink);
+}
+button.ghost { background: transparent; color: var(--accent); }
+.progress { color: var(--muted); font-variant-numeric: tabular-nums; }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 12px 14px; }
+.warn[hidden], #result[hidden], .actions[hidden], .card[hidden] { display: none; }
+.sendbox { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #ccc); }
+.sendbox h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.sendbox textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .9rem; padding: 10px; border: 1px solid var(--line, #ccc); border-radius: 8px; background: transparent; color: inherit; resize: vertical; }
+.btnlink { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid currentColor; text-decoration: none; color: inherit; font-weight: 600; }
+.score-big { font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.score-big small { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.parts div { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.parts strong { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.parts span { color: var(--muted); font-size: 0.88rem; }
+.note { color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 480px) { .opts { grid-template-columns: 1fr; } .card { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.passage select { font: 1rem var(--sans); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 2px 6px; max-width: 100%; }
+.passage select:focus-visible { outline: 3px solid var(--accent); }
+</style>
+
+<div class="wrap">
+  <header class="card">
+    <h1>6th Int A · Use of English Mock Test 2</h1>
+    <p class="sub">Practice exam for home. 40 points in 4 parts, like the real paper.</p>
+    <ul class="rules">
+      <li>Part 1 and Part 2 are worth 1 point each. Part 3 and Part 4 are worth 2 points each.</li>
+      <li>Do not use a dictionary or a translator. Work alone first, then check.</li>
+      <li>In Part 1, tap each gap in the text to open the choices.</li>
+      <li>Spelling counts. In Part 4, write two to five words, including the word given.</li>
+      <li>You see the correct answers only after you press Finish.</li>
+    </ul>
+    <label class="name" for="studentName">Your name
+      <input type="text" id="studentName" autocomplete="off" placeholder="Write your name">
+    </label>
+  </header>
+
+  <section id="result" class="card" hidden aria-live="polite">
+    <h2>Your result</h2>
+    <p class="note" id="resultWho"></p>
+    <div class="score-big"><span id="scoreNum">0</span><small> / 40</small></div>
+    <div class="parts" id="partScores"></div>
+    <p class="note" style="margin-top:14px">Scroll down to see each answer with a short explanation. Take a screenshot of this box if your teacher asks for your score.</p>
+    <div class="sendbox">
+      <h3>Send your result to your teacher</h3>
+      <p class="note">Write your name above, then copy this message or send it by WhatsApp.</p>
+      <textarea id="sendText" readonly rows="7"></textarea>
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy message</button>
+        <a id="waBtn" class="btnlink" href="#" target="_blank" rel="noopener">Send by WhatsApp</a>
+        <span class="progress" id="copyMsg" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="retry" class="ghost">Try the test again</button></div>
+  </section>
+
+  <section class="card" id="part1">
+    <div class="part-head"><h2>Part 1 · Multiple choice</h2><span class="pts">8 points</span></div>
+    <p class="instr">Read the text. Tap each gap and choose the best answer, A, B, C or D.</p>
+    <p class="passage" id="p1text"></p>
+    <div class="t4" id="p1q"></div>
+  </section>
+
+  <section class="card" id="part2">
+    <div class="part-head"><h2>Part 2 · Open cloze</h2><span class="pts">8 points</span></div>
+    <p class="instr">Write ONE word in each gap.</p>
+    <p class="passage" id="p2text"></p>
+    <div id="p2fb" class="t4"></div>
+  </section>
+
+  <section class="card" id="part3">
+    <div class="part-head"><h2>Part 3 · Word formation</h2><span class="pts">12 points · 2 each</span></div>
+    <p class="instr">Use the word in capitals to form a word that fits the gap.</p>
+    <p class="passage" id="p3text"></p>
+    <div id="p3fb" class="t4"></div>
+  </section>
+
+  <section class="card" id="part4">
+    <div class="part-head"><h2>Part 4 · Key word transformations</h2><span class="pts">12 points · 2 each</span></div>
+    <p class="instr">Complete the second sentence so it means the same as the first. Do not change the word given. Use two to five words, including the word given.</p>
+    <div class="t4" id="p4"></div>
+  </section>
+
+  <section class="card" id="footerCard">
+    <div id="confirm" class="warn" hidden>
+      <strong id="confirmText"></strong>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" id="goBack" class="ghost">Go back</button>
+        <button type="button" id="finishAnyway">Finish anyway</button>
+      </div>
+    </div>
+    <div class="actions" id="mainActions">
+      <button type="button" id="finish">Finish and see my score</button>
+      <span class="progress" id="progress">0 of 28 answered</span>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- DATA ---------- */
+  var P1_TEXT = "Our school magazine nearly disappeared last year. Very few students {1} any notice of it, and the editor was thinking of giving up. Then Lara, who always speaks her {2}, suggested going online. Some people were against the idea, but she talked them {3} trying it. Now the magazine is read all over town, mostly thanks to word of {4}. This month Lara is interviewing the mayor, who has agreed to speak on the {5}. By June, the team {6} more than twenty issues. Lara says that if she hadn’t joined the magazine, she {7} such a confident person today. It goes without {8} that we are proud of her.";
+  var P1 = [{"o": ["took", "made", "had", "gave"], "a": 0, "why": "The phrase is “take notice of”."}, {"o": ["opinion", "voice", "mind", "word"], "a": 2, "why": "“Speak your mind” = say exactly what you think."}, {"o": ["to", "into", "for", "on"], "a": 1, "why": "“Talk somebody into doing something” = persuade them."}, {"o": ["mouth", "voice", "speech", "tongue"], "a": 0, "why": "“Word of mouth” = people telling other people."}, {"o": ["list", "register", "note", "record"], "a": 3, "why": "“On the record” = officially, so it can be published."}, {"o": ["will publish", "will have published", "is publishing", "has published"], "a": 1, "why": "Future perfect: completed before a future time (by June)."}, {"o": ["won’t be", "wouldn’t have been", "wouldn’t be", "isn’t"], "a": 2, "why": "Mixed conditional: past condition, present result (today)."}, {"o": ["to say", "say", "said", "saying"], "a": 3, "why": "“It goes without saying” = it is obvious."}];
+  var P2_TEXT = "I had an argument {1} my best friend last week. She was angry because I had read her messages. I know I should not {2} done it, and I wish I {3} find a way to make her believe that I am sorry. If only she {4} answer her phone! My mum says I would {5} write her a letter than keep sending texts. She also asked me {6} I had really apologised. {7} I known how upset my friend would be, I would never have touched her phone. I hope that by this time next week we will {8} laughing about it.";
+  var P2 = [{"a": ["with"], "why": "“Have an argument with somebody”."}, {"a": ["have"], "why": "Should not have + past participle."}, {"a": ["could"], "why": "Wish + could: an ability or possibility you would like to have."}, {"a": ["would", "could"], "why": "If only + would / could: you wish the situation with another person were different."}, {"a": ["rather", "sooner"], "why": "“Would rather / sooner … than …” for a preference or advice."}, {"a": ["if", "whether"], "why": "Reported yes/no question: asked me if / whether."}, {"a": ["had"], "why": "Inverted third conditional: Had I known = If I had known."}, {"a": ["be"], "why": "Future continuous: will be + -ing."}];
+  var P3_TEXT = "Public speaking frightens many people. A good {1} does not just read from a page. Facial {2} and eye contact matter as much as words. Before you begin, think about the {3} of your talk. Avoid long, {4} sentences that tell the audience nothing. If someone makes a {5}, listen politely and answer calmly. With practice, you will be able to speak {6} in front of anyone.";
+  var P3 = [{"k": "SPEAK", "a": ["speaker"], "why": "A person who speaks: speaker."}, {"k": "EXPRESS", "a": ["expressions", "expression"], "why": "Noun: facial expressions."}, {"k": "ORGANISE", "a": ["organisation", "organization"], "why": "Noun after “the”: organise → organisation."}, {"k": "MEAN", "a": ["meaningless"], "why": "Negative adjective: sentences with no meaning."}, {"k": "SUGGEST", "a": ["suggestion"], "why": "Singular noun after “a”: make a suggestion."}, {"k": "CONFIDENCE", "a": ["confidently"], "why": "Adverb: how you speak."}];
+  var P4 = [{"s1": "“I’ll send you the article tomorrow,” Ben said to me.", "k": "WOULD", "pre": "Ben said that", "post": "me the article the next day.", "a": ["he would send", "he'd send"], "shown": "he would send", "why": "Will becomes would in reported speech."}, {"s1": "I’m sorry I can’t play an instrument.", "k": "COULD", "pre": "I wish", "post": "an instrument.", "a": ["i could play"], "shown": "I could play", "why": "Wish + could for an ability you don’t have."}, {"s1": "If you see Anna, tell her to call me.", "k": "SHOULD", "pre": "", "post": "Anna, tell her to call me.", "a": ["should you see"], "shown": "Should you see", "why": "Inverted first conditional: Should + subject + base verb."}, {"s1": "I’d prefer to stay at home tonight.", "k": "RATHER", "pre": "I", "post": "at home tonight.", "a": ["would rather stay", "'d rather stay"], "shown": "would rather stay", "why": "Would rather + base verb when the subject is the same."}, {"s1": "I didn’t hear the alarm, so I was late.", "k": "HEARD", "pre": "If I", "post": "the alarm, I wouldn’t have been late.", "a": ["had heard"], "shown": "had heard", "why": "Third conditional: if + past perfect."}, {"s1": "“Don’t touch the screen,” the teacher told us.", "k": "NOT", "pre": "The teacher told us", "post": "the screen.", "a": ["not to touch"], "shown": "not to touch", "why": "Reported negative order: told somebody not to + verb."}];
+
+  /* ---------- HELPERS ---------- */
+  var LETTERS = ["A", "B", "C", "D"];
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(id) { return document.getElementById(id); }
+  function fbBox(id) { return '<div class="fb" id="' + id + '" hidden></div>'; }
+
+  /* ---------- BUILD ---------- */
+  function gapLabel(n) { return '<b class="gap">(' + n + ')</b>'; }
+
+  $("p1text").innerHTML = esc(P1_TEXT).replace(/\{(\d)\}/g, function (_, n) {
+    return gapLabel(n) + ' <select id="i1-' + n + '" aria-label="Part 1 gap ' + n + '"><option value="">' + n + ' ▾</option>' +
+      P1[n - 1].o.map(function (t, j) { return '<option value="' + j + '">' + LETTERS[j] + ' ' + esc(t) + '</option>'; }).join("") + '</select>';
+  });
+  $("p1q").innerHTML = P1.map(function (_, i) { return fbBox("fb1-" + (i + 1)); }).join("");
+
+  function inlineInputs(text, part, kwList) {
+    return esc(text).replace(/\{(\d)\}/g, function (_, n) {
+      var kw = kwList ? '<span class="kw">' + esc(kwList[n - 1].k) + '</span>' : "";
+      return gapLabel(n) + ' <input type="text" id="i' + part + '-' + n + '" aria-label="Part ' + part + ' gap ' + n + '" autocomplete="off" autocapitalize="none" spellcheck="false">' + kw;
+    });
+  }
+  $("p2text").innerHTML = inlineInputs(P2_TEXT, 2, null);
+  $("p2fb").innerHTML = P2.map(function (_, i) { return fbBox("fb2-" + (i + 1)); }).join("");
+  $("p3text").innerHTML = inlineInputs(P3_TEXT, 3, P3);
+  $("p3fb").innerHTML = P3.map(function (_, i) { return fbBox("fb3-" + (i + 1)); }).join("");
+
+  $("p4").innerHTML = P4.map(function (q, i) {
+    var n = i + 1;
+    return '<div class="item" id="q4-' + n + '"><p><strong>' + n + '.</strong> ' + esc(q.s1) + '</p>' +
+      '<div class="keyword">' + q.k + '</div>' +
+      '<div class="second"><span>' + esc(q.pre) + '</span><input type="text" id="i4-' + n + '" aria-label="Part 4 item ' + n + '" autocomplete="off" autocapitalize="none" spellcheck="false"><span>' + esc(q.post) + '</span></div>' +
+      fbBox("fb4-" + n) + '</div>';
+  }).join("");
+
+  /* ---------- STATE ---------- */
+  var finished = false;
+  var TOTAL_ITEMS = P1.length + P2.length + P3.length + P4.length;
+
+  function answeredCount() {
+    var c = 0, i;
+    for (i = 1; i <= P1.length; i++) if ($("i1-" + i).value !== "") c++;
+    for (i = 1; i <= P2.length; i++) if ($("i2-" + i).value.trim()) c++;
+    for (i = 1; i <= P3.length; i++) if ($("i3-" + i).value.trim()) c++;
+    for (i = 1; i <= P4.length; i++) if ($("i4-" + i).value.trim()) c++;
+    return c;
+  }
+  function updateProgress() { $("progress").textContent = answeredCount() + " of " + TOTAL_ITEMS + " answered"; }
+  document.addEventListener("input", function () { if (!finished) updateProgress(); });
+  document.addEventListener("change", function () { if (!finished) updateProgress(); });
+
+  /* ---------- MARKING ---------- */
+  function showFb(id, ok, html) {
+    var el = $(id);
+    el.hidden = false;
+    el.className = "fb " + (ok ? "ok" : "bad");
+    el.innerHTML = html;
+  }
+  var wrongList = [[], [], [], []];
+  function buildMsg(s, total) {
+    var nm = $("studentName").value.trim() || "(no name)";
+    var m = "6th Int A Mock Test 2 - " + nm + " - " + new Date().toLocaleDateString() + "\nScore: " + total + "/40 (P1 " + s[0] + "/8, P2 " + s[1] + "/8, P3 " + s[2] + "/12, P4 " + s[3] + "/12)";
+    for (var p = 0; p < 4; p++) m += "\nPart " + (p + 1) + " wrong: " + (wrongList[p].length ? wrongList[p].join(", ") : "none");
+    return m;
+  }
+  var lastS = null, lastTotal = 0;
+  function refreshMsg() {
+    if (!lastS) return;
+    var m = buildMsg(lastS, lastTotal);
+    $("sendText").value = m;
+    $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(m);
+  }
+  function mark() {
+    var s = [0, 0, 0, 0], i; wrongList = [[], [], [], []];
+
+    P1.forEach(function (q, k) {
+      var n = k + 1, sel = $("i1-" + n);
+      var val = sel.value === "" ? -1 : parseInt(sel.value, 10), ok = val === q.a;
+      if (ok) s[0] += 1; else wrongList[0].push(n + (val >= 0 ? ' (chose ' + LETTERS[val] + ')' : ' (blank)'));
+      sel.classList.add(ok ? "is-ok" : "is-bad");
+      showFb("fb1-" + n, ok, '<strong>' + n + '.</strong> ' + (ok ? "Correct. " : "The answer is " + LETTERS[q.a] + " (" + esc(q.o[q.a]) + "). ") + '<span class="why">' + esc(q.why) + '</span>');
+    });
+
+    P2.forEach(function (q, k) {
+      var n = k + 1, inp = $("i2-" + n), ok = q.a.indexOf(norm(inp.value)) !== -1;
+      if (ok) s[1] += 1; else wrongList[1].push(n + ' (' + (inp.value.trim() || 'blank') + ')');
+      inp.classList.add(ok ? "is-ok" : "is-bad");
+      showFb("fb2-" + n, ok, '<strong>' + n + '.</strong> ' + (ok ? "Correct. " : "The answer is “" + esc(q.a[0]) + "”. ") + '<span class="why">' + esc(q.why) + '</span>');
+    });
+
+    P3.forEach(function (q, k) {
+      var n = k + 1, inp = $("i3-" + n), ok = q.a.indexOf(norm(inp.value)) !== -1;
+      if (ok) s[2] += 2; else wrongList[2].push(n + ' (' + (inp.value.trim() || 'blank') + ')');
+      inp.classList.add(ok ? "is-ok" : "is-bad");
+      showFb("fb3-" + n, ok, '<strong>' + n + '.</strong> ' + (ok ? "Correct (2 points). " : "The answer is “" + esc(q.a[0]) + "”. ") + '<span class="why">' + esc(q.why) + '</span>');
+    });
+
+    P4.forEach(function (q, k) {
+      var n = k + 1, inp = $("i4-" + n), ok = q.a.indexOf(norm(inp.value)) !== -1;
+      if (ok) s[3] += 2; else wrongList[3].push(n + ' (' + (inp.value.trim() || 'blank') + ')');
+      inp.classList.add(ok ? "is-ok" : "is-bad");
+      showFb("fb4-" + n, ok, (ok ? "Correct (2 points). " : "A correct answer: “" + esc(q.shown) + "”. ") + '<span class="why">' + esc(q.why) + '</span>');
+    });
+    return s;
+  }
+
+  function finish() {
+    finished = true;
+    var s = mark(), total = s[0] + s[1] + s[2] + s[3];
+    var inputs = document.querySelectorAll("input, select"), i;
+    for (i = 0; i < inputs.length; i++) if (inputs[i].id !== "studentName") inputs[i].disabled = true;
+    $("scoreNum").textContent = total;
+    var nm = $("studentName").value.trim();
+    $("resultWho").textContent = (nm ? nm + " · " : "") + new Date().toLocaleDateString();
+    $("partScores").innerHTML =
+      '<div><strong>' + s[0] + ' / 8</strong><span>Part 1</span></div>' +
+      '<div><strong>' + s[1] + ' / 8</strong><span>Part 2</span></div>' +
+      '<div><strong>' + s[2] + ' / 12</strong><span>Part 3</span></div>' +
+      '<div><strong>' + s[3] + ' / 12</strong><span>Part 4</span></div>';
+    lastS = s; lastTotal = total; refreshMsg();
+    $("result").hidden = false;
+    $("confirm").hidden = true;
+    $("mainActions").hidden = true;
+    $("footerCard").hidden = true;
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("finish").addEventListener("click", function () {
+    var blanks = TOTAL_ITEMS - answeredCount();
+    if (blanks > 0) {
+      $("confirmText").textContent = "You left " + blanks + (blanks === 1 ? " item" : " items") + " blank. Go back, or finish anyway?";
+      $("confirm").hidden = false;
+      $("mainActions").hidden = true;
+    } else finish();
+  });
+  $("goBack").addEventListener("click", function () { $("confirm").hidden = true; $("mainActions").hidden = false; });
+  $("finishAnyway").addEventListener("click", finish);
+
+  $("studentName").addEventListener("input", refreshMsg);
+  $("copyBtn").addEventListener("click", function () {
+    var t = $("sendText"), msg = $("copyMsg");
+    function done(ok) { msg.textContent = ok ? "Copied. Paste it in a message to your teacher." : "Select the text and copy it."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(function () { done(true); }, function () { t.select(); done(false); });
+    else { t.select(); try { done(document.execCommand("copy")); } catch (e) { done(false); } }
+  });
+  $("retry").addEventListener("click", function () {
+    finished = false;
+    var inputs = document.querySelectorAll("input, select"), i;
+    for (i = 0; i < inputs.length; i++) {
+      if (inputs[i].id === "studentName") continue;
+      inputs[i].disabled = false;
+      if (inputs[i].type === "radio") inputs[i].checked = false; else inputs[i].value = "";
+      inputs[i].classList.remove("is-ok", "is-bad");
+    }
+    var labs = document.querySelectorAll(".opt"), j;
+    for (j = 0; j < labs.length; j++) labs[j].classList.remove("right", "wrong");
+    var fbs = document.querySelectorAll(".fb"), k;
+    for (k = 0; k < fbs.length; k++) { fbs[k].hidden = true; fbs[k].innerHTML = ""; }
+    $("result").hidden = true;
+    $("mainActions").hidden = false;
+    $("footerCard").hidden = false;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  updateProgress();
+})();
+</script>
+
+</body></html>
